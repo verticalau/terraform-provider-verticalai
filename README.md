@@ -63,6 +63,10 @@ go generate ./...
 
 Acceptance tests create and delete real agents. They run in CI against a workspace kept for tests, signed in with the workflow's OIDC token.
 
+## Signing key
+
+Releases are signed with the key in [`signing-key.asc`](signing-key.asc), fingerprint `1B12ED1FFB1A427F0CDE9F2DCCFE03B0AB6F3E26`.
+
 ## Licence
 
 [MPL-2.0](LICENSE)
