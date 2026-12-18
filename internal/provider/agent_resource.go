@@ -2,6 +2,7 @@ package provider
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
@@ -264,9 +265,10 @@ func warnValidation(diags *diag.Diagnostics, res *client.ApplyResult) {
 	if res == nil || res.ErrorCount == 0 {
 		return
 	}
+	detail, _ := json.MarshalIndent(res.Diagnostics, "", "  ")
 	diags.AddWarning(
 		"The agent's draft has validation errors",
-		fmt.Sprintf("%s\n\nThe draft saved, but publishing will refuse it until they're fixed. Details: %v", res.Summary, res.Diagnostics),
+		fmt.Sprintf("%s\n\nThe draft saved, but publishing will refuse it until they're fixed.\n\n%s", res.Summary, detail),
 	)
 }
 

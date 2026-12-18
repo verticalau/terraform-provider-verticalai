@@ -67,11 +67,11 @@ type CreateAgentInput struct {
 }
 
 type ApplyResult struct {
-	Summary     string         `json:"summary"`
-	Applied     []any          `json:"applied"`
-	Version     *Version       `json:"version"`
-	ErrorCount  int            `json:"errorCount"`
-	Diagnostics map[string]any `json:"diagnostics"`
+	Summary     string   `json:"summary"`
+	Applied     []any    `json:"applied"`
+	Version     *Version `json:"version"`
+	ErrorCount  int      `json:"errorCount"`
+	Diagnostics any      `json:"diagnostics"`
 }
 
 type PublishResult struct {

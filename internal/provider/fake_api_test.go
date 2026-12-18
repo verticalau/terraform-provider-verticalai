@@ -229,7 +229,7 @@ func (f *fakeAPI) agentRoute(w http.ResponseWriter, r *http.Request, a *fakeAgen
 		if changed {
 			f.openDraft(a)
 		}
-		f.write(w, 200, map[string]any{"summary": "applied", "errorCount": 0, "version": map[string]any{"number": a.version, "isPublished": a.published}})
+		f.write(w, 200, map[string]any{"summary": "applied", "errorCount": 0, "diagnostics": []any{}, "version": map[string]any{"number": a.version, "isPublished": a.published}})
 	case sub == "/spec" && r.Method == http.MethodGet:
 		secrets := []any{}
 		for name, has := range a.secrets {
