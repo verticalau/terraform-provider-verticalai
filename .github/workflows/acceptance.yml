@@ -1,0 +1,30 @@
+name: Acceptance
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: acceptance
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    environment: acceptance
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_wrapper: false
+      - run: go test -count=1 -run '^TestAcc' -v ./internal/provider/
+        env:
+          TF_ACC: "1"
+          VERTICALAI_GITHUB_ACTIONS_OIDC: "true"
+          VERTICALAI_ACC_WORKSPACE: ${{ vars.VERTICALAI_ACC_WORKSPACE }}

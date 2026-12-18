@@ -1,0 +1,40 @@
+---
+page_title: "Vertical AI Provider"
+description: |-
+  Manage Vertical AI voice and text agents as code.
+---
+
+# Vertical AI Provider
+
+Build, test and publish [Vertical AI](https://verticalai.com.au) voice and text agents from Terraform or OpenTofu, alongside the rest of your stack.
+
+## How changes go live
+
+Every change to an agent, its secrets, its tests or its knowledge lands on the agent's draft first. Callers don't get it until `verticalai_agent_publish` publishes the draft. Point the publish resource's `triggers` at the agent's `revision` and the other resources that should ship with it, so one `apply` edits the draft and then publishes it.
+
+The platform checks a draft before it publishes. It refuses one with validation errors, and one whose tests haven't passed on that version unless you set `allow_untested = true`.
+
+## Authentication
+
+Make a personal access token in the app under **Settings > API tokens**, and set it as `VERTICALAI_TOKEN`. Give it **Edit** access, and **Delete** if Terraform should delete agents, tests or secrets.
+
+### From GitHub Actions, with no stored token
+
+A workflow can sign in with its own OIDC token. Add it to the workspace as a trusted caller first: the docs page [Terraform](https://docs.verticalai.com.au/docs/platform/terraform) shows how. Then:
+
+```yaml
+permissions:
+  id-token: write
+  contents: read
+
+steps:
+  - run: terraform apply -auto-approve
+    env:
+      VERTICALAI_GITHUB_ACTIONS_OIDC: "true"
+```
+
+## Example Usage
+
+{{ tffile "examples/provider/provider.tf" }}
+
+{{ .SchemaMarkdown | trimspace }}

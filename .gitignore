@@ -1,0 +1,7 @@
+/terraform-provider-verticalai
+dist/
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+crash.log
